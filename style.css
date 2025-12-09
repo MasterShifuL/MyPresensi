@@ -1,0 +1,577 @@
+/* =============================================== */
+/* ======        GAYA HALAMAN LOGIN         ====== */
+/* =============================================== */
+
+/* Pengaturan Dasar Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background-color: #1e1e1e;
+    overflow: hidden;
+}
+
+/* Latar Belakang Ikon untuk Login */
+.background-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(images/bglogin.png); /* Ganti dengan path gambar Anda */
+    background-size: cover;
+    background-position: center;
+    filter: blur(2px) brightness(0.7);
+    z-index: -1;
+}
+
+/* Kartu Login dengan Efek Glassmorphism */
+.glass-card {
+    background: rgba(25, 25, 25, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    max-width: 480px;
+    width: 90%;
+}
+
+.btn-lg {
+    border-radius: 0.75rem;
+}
+
+/* =============================================== */
+/* ======       GAYA HALAMAN DASHBOARD      ====== */
+/* =============================================== */
+
+/* Body Khusus untuk Dashboard */
+.dashboard-body {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background-color: #1C1C1C;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-heading {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    padding: 0 0.75rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar .nav-link {
+    color: #adb5bd;
+    font-weight: 500;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Card Styling Umum di Dashboard */
+.welcome-banner {
+    background-image: url(images/Rectangle\ 2.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #0d6efd;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-banner::after {
+    content: '\F13A';
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12rem;
+    color: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+.welcome-banner .btn {
+    padding: 0.5rem 1.5rem;
+}
+
+.info-card {
+    background-color: #0d6efd;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.card-icon {
+    color: #0d6efd !important;
+    background-color: rgb(255, 255, 255);
+    font-size: 1.75rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 10;
+}
+
+/* --- Attendance Summary Card Styling --- */
+.summary-card {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+/* Penyesuaian untuk kartu ringkasan presensi agar sejajar */
+.summary-card .summary-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.summary-card .summary-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #000000; /* Pastikan semua angka berwarna hitam */
+}
+
+/* Menyesuaikan warna judul pertama (TOTAL PERKULIAHAN) */
+.summary-card .flex-fill:first-child .summary-title {
+    color: #6c757d;
+} 
+
+@media (min-width: 992px) {
+    .stats-group {
+        gap: 8.6rem !important; /* Coba nilai yang lebih besar ini */
+    }
+}
+
+/* Menghapus gap default dan menambahkan padding pada grup statistik */
+.stats-group {
+    gap: 0 !important; 
+}
+
+/* Memberi jarak di dalam setiap kolom statistik */
+.stats-group > div {
+    padding-left: 3rem;  /* Nilai diubah dari 2rem */
+    padding-right: 3rem; /* Nilai diubah dari 2rem */
+}
+
+/* Menambahkan garis pemisah di sebelah kanan setiap kolom, KECUALI yang terakhir */
+.stats-group > div:not(:last-child) {
+    border-right: 1px solid #dee2e6;
+}
+
+/* Menambahkan garis di sebelah kiri HANYA untuk item pertama (BARU) */
+.stats-group > div:first-child {
+    border-left: 1px solid #dee2e6; 
+}
+
+/* Warna untuk status presensi */
+.text-hadir { color: #198754 !important; } /* Hijau */
+.text-sakit { color: #ffc107 !important; } /* Kuning */
+.text-izin { color: #6c757d !important; } /* Abu-abu */
+.text-alpha { color: #dc3545 !important; } /* Merah */
+
+/* --- Styling untuk Halaman Jadwal --- */
+
+.schedule-card {
+    background-color: #053986; /* Warna biru yang lebih gelap */
+    color: #ffffff;
+    transition: transform 0.2s ease-in-out;
+    text-decoration: none;
+}
+.schedule-card:hover {
+    transform: translateY(-5px); /* Efek mengangkat saat hover */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.schedule-room-badge {
+    background-color: #ffffff !important;
+    color: #053986 !important;
+    padding: 1rem 1.4rem; /* Sedikit perbesar padding */
+    font-size: 1.2rem;    /* Perbesar ukuran font */
+}
+
+.schedule-card .progress {
+    background-color: rgba(0, 0, 0, 0.3); /* Latar progress bar lebih gelap */
+}
+
+/* --- Styling untuk Halaman Detail Presensi --- */
+
+/* =============================================== */
+/* ======        GAYA HALAMAN LOGIN         ====== */
+/* =============================================== */
+
+/* Pengaturan Dasar Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background-color: #1e1e1e;
+    overflow: hidden;
+}
+
+/* Kartu Login dengan Efek Glassmorphism */
+.glass-card {
+    background: rgba(25, 25, 25, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    max-width: 480px;
+    width: 90%;
+}
+
+.btn-lg {
+    border-radius: 0.75rem;
+}
+
+/* =============================================== */
+/* ======       GAYA HALAMAN DASHBOARD      ====== */
+/* =============================================== */
+
+/* Body Khusus untuk Dashboard */
+.dashboard-body {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background-color: #1C1C1C;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-heading {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    padding: 0 0.75rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar .nav-link {
+    color: #adb5bd;
+    font-weight: 500;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Card Styling Umum di Dashboard */
+.welcome-banner {
+    background-color: #0d6efd;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-banner::after {
+    content: '\F13A';
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12rem;
+    color: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+.welcome-banner .btn {
+    padding: 0.5rem 1.5rem;
+}
+
+.info-card {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.card-icon {
+    font-size: 1.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Attendance Summary Card Styling (General) --- */
+.summary-card {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+/* Penyesuaian untuk kartu ringkasan presensi agar sejajar */
+.summary-card .summary-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.summary-card .summary-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+/* Warna status presensi (umum) */
+.text-hadir { color: #198754 !important; } /* Hijau */
+.text-sakit { color: #ffc107 !important; } /* Kuning */
+.text-izin  { color: #6c757d !important; } /* Abu-abu */
+.text-alpha { color: #dc3545 !important; } /* Merah */
+
+/* --- Styling untuk Halaman Jadwal --- */
+.schedule-card {
+    background-color: #053986;
+    color: #ffffff;
+    transition: transform 0.2s ease-in-out;
+}
+.schedule-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.schedule-room-badge {
+    background-color: #ffffff !important;
+    color: #053986 !important;
+    padding: 1rem 1.4rem;
+    font-size: 1.2rem;
+}
+
+.schedule-card .progress {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* --- Styling untuk Halaman Detail Presensi --- */
+
+/* Kartu Ringkasan Versi Gelap (dipakai di halaman detail) */
+.summary-card-dark {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+/* Override default row spacing INSIDE the summary card to control alignment */
+.summary-card-dark .row {
+    margin-left: 0;
+    margin-right: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Kontrol kolom: kolom pertama (TOTAL) lebih sempit, sisanya lebih kecil & rapat */
+.summary-card-dark .row > .col:first-child {
+    flex: 0 0 290px;       /* lebar khusus untuk TOTAL (ubah kalau perlu) */
+    max-width: 280px;
+    padding-left: 0.25rem;
+    padding-right: 1.5rem;
+    border-right: none;
+}
+
+/* Kolom-kolom status di kanan (HADIR, SAKIT, IZIN, ALPHA) */
+.summary-card-dark .row > .col:not(:first-child) {
+    flex: 0 420px;       /* lebar tiap status (ubah sesuai kebutuhan) */
+    max-width: 120px;
+    padding-left: 2rem;
+    padding-right: 10rem;
+    text-align: center;
+}
+
+/* Garis pemisah tipis antar kolom: gunakan one-side border agar tidak double */
+.summary-card-dark .row > .col + .col {
+    border-left: 1px solid #e6e6e6;
+}
+
+/* Styling judul kecil (label atas) */
+.summary-card-dark .summary-title-dark {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #2b2a2a;
+    margin-bottom: 0.25rem;
+}
+
+/* Styling angka besar */
+.summary-card-dark .summary-number-dark {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000000;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Tabel Presensi */
+.attendance-table-container {
+    background-color: #ffffff;
+}
+
+.attendance-table-container thead th {
+    color: #2b2a2a;
+    font-weight: 500;
+    border-bottom: 1px solid #343a40;
+}
+
+.attendance-table-container tbody tr:hover {
+    background-color: #2a2a2a;
+}
+
+.attendance-table-container .pertemuan-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.attendance-table-container .btn-sm {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+/* Memberi lebar minimum yang sama untuk semua tombol aksi di tabel */
+.action-button {
+    min-width: 140px;
+}
+
+/* --- Responsive tweaks (jika layar kecil, biar tidak pecah) --- */
+@media (max-width: 767.98px) {
+    .summary-card-dark .row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .summary-card-dark .row > .col:first-child,
+    .summary-card-dark .row > .col:not(:first-child) {
+        flex: 1 1 auto;
+        max-width: 100%;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        text-align: center;
+    }
+    .summary-card-dark .row > .col + .col {
+        border-left: none;
+        border-top: 1px solid #e6e6e6;
+    }
+}
+
+/* === STYLE STATUS KEHADIRAN === */
+.status-group {
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease-in-out;
+}
+
+/* Sembunyikan radio default */
+.status-option input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Efek ketika dipilih */
+.status-option input[type="radio"]:checked {
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+ .hadir-label {
+      color: #198754;
+    }
+
+    .izin-label {
+      color: #ffc107;
+    }
+
+    .sakit-label {
+      color: #0d6efd;
+    }
+
+    .alfa-label {
+      color: #dc3545;
+    }
+
+    .izin-row {
+      background-color: #e9ecef !important;
+    }
+
+/* Hover efek ringan */
+.status-option:hover {
+  transform: scale(1.05);
+}
+
+/* === Garis batas antar kolom di tabel presensi === */
+.table th,
+.table td {
+  border: 1px solid rgba(8, 7, 7, 0.15); /* garis tipis semi-transparan */
+  vertical-align: middle;
+}
+
+.table thead th {
+  border-bottom: 2px solid #0d6efd; /* garis bawah header lebih tegas */
+}
+
+/* ===== End of file ===== */
